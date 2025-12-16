@@ -1,0 +1,36 @@
+{
+  "build": {
+    "beforeBuildCommand": "",
+    "beforeDevCommand": "",
+    "withGlobalTauri": false,
+    "devPath": "../ui/dist",
+    "distDir": "../ui/dist"
+  },
+  "package": {
+    "productName": "autokeyboard",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "windows": [
+      {
+        "title": "autokeyboard",
+        "width": 1100,
+        "height": 760,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "allowlist": {
+      "all": false,
+      "shell": {
+        "open": true
+      }
+    },
+    "bundle": {
+      "active": false,
+      "identifier": "com.autokeyboard.app"
+    }
+  }
+}

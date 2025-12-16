@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>autokeyboard</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title">autokeyboard</div>
+        <div class="status">
+          <span id="runState" class="pill">未运行</span>
+          <span id="profileState" class="muted"></span>
+        </div>
+        <div class="actions">
+          <button id="btnStart" class="primary">启动</button>
+          <button id="btnStop">停止</button>
+          <button id="btnNext">下一个配置</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <h2>配置文件</h2>
+          <div class="row">
+            <label>路径</label>
+            <input id="configPath" type="text" placeholder="autokeyboard.toml" />
+            <button id="btnLoad">加载</button>
+            <button id="btnSave" class="primary">保存</button>
+          </div>
+          <div id="message" class="message"></div>
+
+          <h2>全局热键</h2>
+          <div class="row row-3">
+            <div>
+              <label>Toggle</label>
+              <input id="hkToggle" type="text" placeholder="CTRL+ALT+F9" />
+            </div>
+            <div>
+              <label>Stop</label>
+              <input id="hkStop" type="text" placeholder="CTRL+ALT+F10" />
+            </div>
+            <div>
+              <label>Next Profile</label>
+              <input id="hkNext" type="text" placeholder="CTRL+ALT+F8 (可留空)" />
+            </div>
+          </div>
+
+          <h2>通用</h2>
+          <div class="row">
+            <label>Scan code</label>
+            <input id="useScancode" type="checkbox" />
+            <span class="muted">对多数游戏兼容性更好</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>职业 / BD 配置</h2>
+            <div class="panel-actions">
+              <button id="btnAddProfile">新增</button>
+              <button id="btnDelProfile" class="danger">删除</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label>当前配置</label>
+            <select id="profileSelect"></select>
+          </div>
+
+          <div class="row row-3">
+            <div>
+              <label>职业（class）</label>
+              <input id="profileClass" type="text" placeholder="野蛮人 / 法师 / 猎魔人..." />
+            </div>
+            <div>
+              <label>BD（bd）</label>
+              <input id="profileBd" type="text" placeholder="旋风 / 寒冰陨石 / 扫射..." />
+            </div>
+            <div>
+              <label>名称（name）</label>
+              <input id="profileName" type="text" placeholder="示例-野蛮人-旋风" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label>备注</label>
+            <input id="profileNotes" type="text" placeholder="可选" />
+          </div>
+
+          <div class="panel-header">
+            <h2>动作列表</h2>
+            <div class="panel-actions">
+              <button id="btnAddAction">新增动作</button>
+            </div>
+          </div>
+
+          <table class="table" id="actionsTable">
+            <thead>
+              <tr>
+                <th style="width: 120px">类型</th>
+                <th>按键 / 鼠标</th>
+                <th style="width: 140px">间隔(ms)</th>
+                <th style="width: 140px">延迟(ms)</th>
+                <th style="width: 80px">启用</th>
+                <th style="width: 90px"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="muted tips">
+            支持：键盘 <code>1-4</code>/<code>0-9</code>/<code>A-Z</code>/<code>F1-F24</code>，鼠标 <code>MOUSE_LEFT</code>/<code>MOUSE_RIGHT</code>（或 <code>LMB</code>/<code>RMB</code>）。
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,35 @@
+[general]
+# 对多数游戏更兼容：键盘事件用 scan code 发送（默认 true）
+use_scancode = true
+
+[hotkeys]
+# 启动/停止（切换）当前配置
+toggle = "CTRL+ALT+F9"
+# 强制停止（无论当前是否在运行）
+stop = "CTRL+ALT+F10"
+# 切换到下一个角色/BD配置（运行中会自动重启）
+next_profile = "CTRL+ALT+F8"
+
+[[profiles]]
+class = "野蛮人"
+bd = "旋风"
+name = "示例-野蛮人-旋风"
+notes = "按住 1（例如常驻技能），2/3/4 周期点击，鼠标右键低频触发"
+actions = [
+  { type = "hold", input = "1" },
+  { type = "tap", input = "2", interval_ms = 120 },
+  { type = "tap", input = "3", interval_ms = 350 },
+  { type = "tap", input = "4", interval_ms = 900 },
+  { type = "tap", input = "MOUSE_RIGHT", interval_ms = 1200 },
+]
+
+[[profiles]]
+class = "猎魔人"
+bd = "扫射/多重"
+name = "示例-猎魔人-扫射/多重"
+notes = "按住鼠标左键，1/2 提供周期点击（仅示例）"
+actions = [
+  { type = "hold", input = "MOUSE_LEFT" },
+  { type = "tap", input = "1", interval_ms = 250 },
+  { type = "tap", input = "2", interval_ms = 450 },
+]

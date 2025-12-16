@@ -1,0 +1,20 @@
+[package]
+name = "autokeyboard-gui"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "1.6", features = ["global-shortcut", "shell-open"] }
+toml = "0.8"
+
+autokeyboard = { path = ".." }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
